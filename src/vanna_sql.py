@@ -3,12 +3,7 @@ from vanna.base import VannaBase
 from src.qdrant_cloud  import MyQdrantVectorStore
 from src.gemini import GeminiLLM
 
-# class MyVanna(VannaBase,MyQdrantVectorStore, GeminiLLM):
-#     """
-#     Vanna instance using Qdrant for vectorstore and GeminiLLM (custom wrapper) as the LLM.
-#     """
-#     def __init__(self, config=None):        
-#         super().__init__(config=config)
+
 
 class MyVanna(MyQdrantVectorStore, GeminiLLM, VannaBase):
     def __init__(self, config=None):

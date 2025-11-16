@@ -21,7 +21,8 @@ creds = Credentials.from_service_account_file(
 )
 
 client = gspread.authorize(creds)
-Workbook_name = client.open("Trainging_Vanna")  # ensure name is exact
+Workbook_name = client.open("Training_Vanna")  
+
 print("Connected to Google Sheets! ✅")
 
 
@@ -36,9 +37,9 @@ def train_q_sql():
     sheet = Workbook_name.worksheet("Q-SQL")
     rows = sheet.get_all_records()
 
-    print("\nTraining Q-SQL Rows")
+    print("\n Training Q-SQL Rows")
 
-    for i, row in enumerate(rows, start=2):  # row 1 = header
+    for i, row in enumerate(rows, start=2):  
         if not row["Processed_at"] and row["Question"] and row["SQL"]:
             print(f"row {i}: {row['Question']}")
 
@@ -50,15 +51,30 @@ def train_documents():
     sheet = Workbook_name.worksheet("Documents")
     rows = sheet.get_all_records()
 
-    print("\nTraining Document Rows")
+    print("\n Training Document Rows")
 
     for j, row in enumerate(rows, start=2):
-        if not row["processed_at"] and row["Documents"]:
-            print(f"row {j}: {row['Documents']}")
-            vn.train(document=row["Documents"])
-            processed_col = list(row.keys()).index("Processed_at") + 1
-            mark_processed(sheet, j, processed_col)
 
+        created_at=row.get("Created_at","")
+        processed_at = row.get("Processed_at")
+        doc_text=row.get("Documents","").strip()
+        desc_text=row.get("Description","").strip()
+        if not created_at:
+            continue
+        if processed_at:
+            continue
+        if not doc_text:
+            continue
+        if desc_text:
+            training_text=f"{doc_text} which signifies {desc_text}"
+        else:
+            training_text=doc_text
+
+        vn.train(documentation=training_text)
+        processed_col=list(row.keys()).index("Processed_at")+1
+        mark_processed(sheet,j,processed_col)
+
+    
 if __name__ == "__main__":
     
     train_q_sql()

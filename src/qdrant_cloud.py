@@ -11,7 +11,7 @@ class MyQdrantVectorStore(Qdrant_VectorStore):
     def __init__(self, config=None):
         cfg = config or {}
 
-        # --- ✅ 1. Validate embedder model ---
+       # Validate embedder model ---
         embedder_path = cfg.get("embedder_model")
         if not embedder_path:
             raise ValueError("Embedder model not found")
@@ -19,7 +19,7 @@ class MyQdrantVectorStore(Qdrant_VectorStore):
         self.embedder = SentenceTransformer(embedder_path)
         self.embeddings_dimension = 1024
 
-        # --- ✅ 2. Setup Qdrant Cloud connection ---
+        # Setup Qdrant Cloud connection ---
         qdrant_url = cfg.get("qdrant_url")
         api_key = cfg.get("qdrant_api_key")
 
@@ -31,12 +31,12 @@ class MyQdrantVectorStore(Qdrant_VectorStore):
             timeout=60,
             prefer_grpc=False ,verify=False)
 
-        # --- ✅ 3. Initialize internal collection names ---
+        # Initialize internal collection names ---
         self.ddl_collection_name = "ddl"
         self.documentation_collection_name = "documentation"
         self.sql_collection_name = "sql"
 
-        # --- ✅ 4. Add the missing internal mappings from Vanna base class ---
+        #  Add the missing internal mappings from Vanna base class ---
         self.id_suffixes = {
             self.ddl_collection_name: "ddl",
             self.documentation_collection_name: "documentation",
@@ -47,7 +47,7 @@ class MyQdrantVectorStore(Qdrant_VectorStore):
         self.top_k = cfg.get("top_k", 7)
         self.n_results = self.top_k 
 
-        # --- ✅ 5. Manually ensure collections exist on Qdrant Cloud ---
+        #  Manually ensure collections exist on Qdrant Cloud ---
         for cname in [
             self.ddl_collection_name,
             self.documentation_collection_name,
@@ -66,7 +66,7 @@ class MyQdrantVectorStore(Qdrant_VectorStore):
                     ),
                 )
 
-    # --- ✅ 6. Custom embedding generation method ---
+    # - Custom embedding generation method ---
     def generate_embedding(self, text: str, **kwargs) -> List[float]:
         emb = self.embedder.encode(text)
         return np.asarray(emb).tolist()
