@@ -55,24 +55,30 @@ def train_documents():
 
     for j, row in enumerate(rows, start=2):
 
-        created_at=row.get("Created_at","")
+        # 1. Read required fields
+        created_at = row.get("Created_at")
         processed_at = row.get("Processed_at")
-        doc_text=row.get("Documents","").strip()
-        desc_text=row.get("Description","").strip()
+        doc_text = row.get("Documents", "").strip()
+
+        # 2. Skip rows WITHOUT created date
         if not created_at:
             continue
+
+        # 3. Skip rows already processed
         if processed_at:
             continue
+
+        # 4. Skip empty document rows
         if not doc_text:
             continue
-        if desc_text:
-            training_text=f"{doc_text} which signifies {desc_text}"
-        else:
-            training_text=doc_text
 
-        vn.train(documentation=training_text)
-        processed_col=list(row.keys()).index("Processed_at")+1
-        mark_processed(sheet,j,processed_col)
+        # 5. Train Vanna
+        vn.train(documentation=doc_text)
+
+        # 6. Mark processed
+        processed_col = list(row.keys()).index("Processed_at") + 1
+        mark_processed(sheet, j, processed_col)
+
 
     
 if __name__ == "__main__":
