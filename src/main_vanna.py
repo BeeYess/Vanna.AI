@@ -35,11 +35,15 @@ print("Connected to Redshift✅")
 
 #the UI for the users
 app = VannaFlaskApp(vn, allow_llm_to_see_data=True,
-                    csv_download=False,chart=False,title='Welcome to Vanna.AI')
+                    csv_download=False,
+                    chart=False,redraw_chart=False,summarization=False,
+                    title='Welcome to Vanna.AI')
 port = int(os.environ.get("PORT", 5000))  
 app.run(host="0.0.0.0", port=port)
 
 print("✅Flask app is running on port", port)
+
+
 
 
 
