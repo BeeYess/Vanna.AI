@@ -13,3 +13,5 @@ As of on november 12 2025
 3. for the first run it will take time
 4. for next runs after starting the container wait for 10-15 seconds and go to [http://localhost:5000/](http://localhost:5000/) to use the vanna FlaskUI
    
+##docker run -d --name vanna --env-file <path_to_env_file> -p 5000:5000 ingit2025/vanna:latest
+
